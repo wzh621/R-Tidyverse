@@ -229,20 +229,60 @@ mean(scores)
 
 安装顺序：**R → IDE → R 包 → 项目验证**。
 
-```{r cran-shot, echo=FALSE, fig.cap="CRAN 官方首页：先按操作系统选择 R 安装入口（网页截图，2026-08）", out.width="100%"}
-knitr::include_graphics("assets/screenshots/cran-download.png")
-```
+本节根据王芝皓于 2026 年 12 月 18 日整理的《R 软件安装指导》更新，使用该教程的实际操作截图。以下以 Windows 为主要演示环境。
 
-图中最重要的是顶部三个入口：**Download R for Linux**、**Download R for macOS** 和 **Download R for Windows**。CRAN 是 R 本体与扩展包的官方分发网络；RStudio 与 Positron 的下载不在这里。
+**第一步：进入 R 官方网站。** 打开 [The R Project](https://www.r-project.org/)，点击页面中的 **download R**。
+
+![R 官方网站与 download R 入口（2026-12-18）](assets/screenshots/install-2026/r-project.png)
+
+**第二步：选择 CRAN 镜像。** 镜像是 R 安装程序和扩展包的下载站点。选择网络访问较快、稳定的站点即可。
+
+![CRAN 镜像列表（2026-12-18）](assets/screenshots/install-2026/cran-mirrors.png)
+
+| 镜像 | 下载入口 |
+|---|---|
+| 0-Cloud | [CRAN Cloud](https://cloud.r-project.org/) |
+| 清华大学 | [TUNA](https://mirrors.tuna.tsinghua.edu.cn/CRAN/) |
+| 北京外国语大学 | [BFSU](https://mirrors.bfsu.edu.cn/CRAN/) |
+| 北京大学 | [PKU](https://mirrors.pku.edu.cn/CRAN/) |
+| 中国科学技术大学 | [USTC](https://mirrors.ustc.edu.cn/CRAN/) |
+| 浙江大学 | [ZJU](https://mirrors.zju.edu.cn/CRAN/) |
+
+**第三步：选择操作系统。** 点击 Windows、macOS 或 Linux 对应的入口，再按下面的步骤安装。
+
+![按操作系统选择 R 安装程序（2026-12-18）](assets/screenshots/install-2026/cran-os.png)
 
 ### Windows
 
-1. 打开 [CRAN](https://cran.r-project.org/)，选择 **Download R for Windows**；
-2. 进入 `base`，下载当前稳定版安装程序；
-3. 使用默认的 64 位安装选项；建议使用无中文、无特殊字符的项目路径；
-4. 打开 R，运行 `R.version.string` 验证。
+Windows 用户建议为本课程准备 R 和 Rtools。R 负责执行代码，Rtools 提供从源代码编译 R 包所需的工具链。
 
-如需编译含 C/C++/Fortran 的 R 包，再按当前 R 版本安装匹配的 Rtools。普通课程初期不必先安装 Rtools。
+#### 安装 R 本体
+
+1. 在 Windows 下载页点击 [install R for the first time](https://mirrors.tuna.tsinghua.edu.cn/CRAN/bin/windows/base/)。
+
+![Windows 首次安装入口（2026-12-18）](assets/screenshots/install-2026/windows-base.png)
+
+2. 点击 **Download R-4.6.2 for Windows**（截图对应版本），下载 `.exe` 安装程序。以后版本更新时，从 [CRAN Windows 下载页](https://cran.r-project.org/bin/windows/base/) 获取当前版本即可。
+
+![下载 R 4.6.2 安装程序（2026-12-18）](assets/screenshots/install-2026/windows-download.png)
+
+3. 双击下载的安装程序，按向导完成安装。为减少后续编译工具及脚本的路径兼容问题，课程建议选择不含中文字符与空格的安装目录，例如 `C:/R/R-4.6.2`。
+
+![R 安装目录选择示意（2026-12-18）](assets/screenshots/install-2026/windows-install-path.png)
+
+#### 安装 Rtools
+
+1. 进入 [Rtools 下载页](https://cran.r-project.org/bin/windows/Rtools/)，按实际安装的 R 版本选择对应工具链。R 4.6.2 对应 Rtools 4.5。
+
+![Rtools 与 R 的版本对应关系（2026-12-18）](assets/screenshots/install-2026/rtools-version.png)
+
+2. 进入 Rtools 4.5 下载页，普通 Intel 或 AMD 64 位 Windows 电脑选择 **Rtools45 installer**；Windows ARM64 电脑选择 **64-bit ARM Rtools45 installer**。可在 Windows 的“设置 → 系统 → 关于”中查看系统类型。
+
+![按 Windows 处理器架构选择 Rtools 安装程序（2026-12-18）](assets/screenshots/install-2026/rtools-installer.png)
+
+3. 双击安装程序，保留默认安装位置 `C:/rtools45`。Rtools 用于编译含 C/C++/Fortran 等源代码的扩展包；日常安装预编译的二进制包通常无需调用该工具链。
+
+安装结束后打开 R Console，输入 `R.version.string` 检查版本。
 
 ### macOS
 
@@ -275,9 +315,19 @@ options(repos = c(CRAN = "https://mirrors.bfsu.edu.cn/CRAN/"))
 ## 安装与认识 RStudio
 
 1. 先确认 R 已安装；
-2. 从 [Posit 下载页](https://posit.co/downloads/) 获取 RStudio Desktop；
-3. 按系统安装程序完成安装；
-4. 启动 RStudio，在 Console 中运行 `R.version.string`。
+2. 从 [Posit 下载页](https://posit.co/downloads/) 选择免费的 RStudio Desktop；
+
+![Posit 官方 RStudio 下载入口（2026-12-18）](assets/screenshots/install-2026/rstudio-download.png)
+
+3. 选择与操作系统匹配的安装程序。Windows 截图中的版本为 RStudio 2026.12.0，下载后双击 `.exe` 文件开始安装。
+
+![选择并下载 RStudio Desktop 安装程序（2026-12-18）](assets/screenshots/install-2026/rstudio-installer.png)
+
+4. 安装路径建议使用英文且不含空格的目录。课程机房统一部署时，可将 R 和 RStudio 安装在同一盘符下，便于维护。
+
+![RStudio 安装目录选择示意（2026-12-18）](assets/screenshots/install-2026/rstudio-install-path.png)
+
+5. 启动 RStudio，在 Console 中运行 `R.version.string`，确认 IDE 已成功调用 R。
 
 ```{r rstudio-shot, echo=FALSE, fig.cap="RStudio 当前界面示例（窗格可在 Tools → Global Options → Pane Layout 中调整）", out.width="100%"}
 knitr::include_graphics("assets/screenshots/rstudio-panes-official.jpeg")
@@ -469,6 +519,10 @@ my-project/
 
 - 张敬信：《R 语言编程：基于 tidyverse》，导语与第 1.1 节。
 - [The R Project / CRAN](https://cran.r-project.org/)
+- 王芝皓：《R 软件安装指导》（2026-12-18），本节安装流程与实际截图。
+- [CRAN：Windows R 下载](https://cran.r-project.org/bin/windows/base/)
+- [CRAN：Rtools 版本对应关系](https://cran.r-project.org/bin/windows/Rtools/)
+- [Posit：RStudio 下载](https://posit.co/downloads/)
 - [RStudio User Guide: Get Started](https://docs.posit.co/ide/user/ide/get-started/)
 - [Install Positron](https://positron.posit.co/install)
 - [Posit Assistant: Get started](https://positron.posit.co/assistant-getting-started)

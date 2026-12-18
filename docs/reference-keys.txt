@@ -1,4 +1,3 @@
-fig:cran-shot
 fig:rstudio-shot
 fig:positron-shot
 fig:provider-list-shot
@@ -159,6 +158,8 @@ tidyverse-的核心管道流与泛函流
 rrstudio-与-positron三层关系
 安装-r
 windows
+安装-r-本体
+安装-rtools
 macos
 linuxubuntu-debian
 验证-r-与安装常用包
