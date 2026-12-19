@@ -50,6 +50,8 @@ PDF 版本使用 XeLaTeX 与 `ctexbook` 生成。编译环境需要能够调用 
 - 在线讲义：https://wzh621.github.io/R-Tidyverse/
 - **课件：** [在线课件目录（第 0–6 章）](https://wzh621.github.io/R-Tidyverse/slides/)
 
+**安装指南：** [R 软件安装指导（Windows）](https://wzh621.github.io/R-Tidyverse/slides/R-installation.html)
+
 公开仓库使用单独的发布入口：
 
 ```r
