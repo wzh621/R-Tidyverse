@@ -5,7 +5,7 @@
 
 本目录以《R 语言编程：基于 tidyverse》（张敬信，人民邮电出版社，2023）为主教材，结合配套课件、源代码、实验材料与教学大纲组织。
 
-**课件：** [在线课件目录（第 0–6 章）](https://wzh621.github.io/R-Tidyverse/slides/)
+
 
 ## 目录
 
@@ -48,6 +48,7 @@ PDF 版本使用 XeLaTeX 与 `ctexbook` 生成。编译环境需要能够调用 
 - GitHub：https://github.com/wzh621/R-Tidyverse
 - Gitee 镜像：https://gitee.com/wangzh1109/R-Tidyverse
 - 在线讲义：https://wzh621.github.io/R-Tidyverse/
+- **课件：** [在线课件目录（第 0–6 章）](https://wzh621.github.io/R-Tidyverse/slides/)
 
 公开仓库使用单独的发布入口：
 
